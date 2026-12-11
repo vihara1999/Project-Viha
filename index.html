@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>駿河湾・静岡満喫の旅 — 海と歴史、笑顔あふれる一日</title>
+<meta name="description" content="清水港・駿河湾クルーズ、エスパルスドリームプラザ、三保の松原、そして久能山東照宮へ。心から笑い、最高の思い出を作った静岡日帰り旅行の感想文。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-main: #f8f7f3;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --text-main: #1f2421;
+    --text-muted: #5a625e;
+    --sea-primary: #0369a1;
+    --plaza-accent: #d97706;
+    --miho-primary: #1b4d3e;
+    --kunozan-primary: #9b2226;
+    --kunozan-gold: #ca8a04;
+    --font-serif: 'Shippori Mincho', serif;
+    --font-sans: 'Zen Kaku Gothic New', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.85;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .top-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sea-primary), var(--plaza-accent), var(--miho-primary), var(--kunozan-primary));
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+  }
+
+  /* 右側のジャーニーレール */
+  .rail {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-end;
+  }
+
+  .rail-dot {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+
+  .rail-dot span {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 4px 12px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateX(10px);
+    transition: var(--transition);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .rail-dot:hover span,
+  .rail-dot.active span {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .rail-dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+    transition: var(--transition);
+  }
+
+  .rail-dot.active::after {
+    background: var(--sea-primary);
+    transform: scale(1.4);
+  }
+
+  /* ============ ヒーローセクション ============ */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 20s infinite alternate ease-in-out;
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 23, 28, 0.35) 0%,
+      rgba(15, 23, 28, 0.58) 60%,
+      rgba(15, 23, 28, 0.88) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 880px;
+    padding: 0 24px;
+    animation: fadeUp 1.2s ease-out;
+  }
+
+  .hero-kicker {
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    margin-bottom: 14px;
+    color: #bae6fd;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    color: #f1f5f9;
+    max-width: 660px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+  }
+
+  .hero-route {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 16px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+  }
+
+  .hero-route span small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    opacity: 0.85;
+  }
+
+  .hero-arrow {
+    color: #fbbf24;
+    font-weight: bold;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .scroll-cue span {
+    width: 4px;
+    height: 8px;
+    background: #fff;
+    border-radius: 2px;
+    animation: scrollWheel 1.8s infinite;
+  }
+
+  @keyframes scrollWheel {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(14px); opacity: 0; }
+  }
+
+  /* ============ 導入文 ============ */
+  .lede {
+    max-width: 780px;
+    margin: 80px auto;
+    padding: 42px 36px;
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.05);
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    line-height: 2.1;
+  }
+
+  .lede-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* ============ チャプター共通 ============ */
+  .chapter {
+    max-width: 1040px;
+    margin: 0 auto 90px;
+    padding: 0 24px;
+  }
+
+  .chapter-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .chapter-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+  }
+
+  .chapter--cruise .chapter-eyebrow {
+    background: rgba(3, 105, 161, 0.12);
+    color: var(--sea-primary);
+  }
+  .chapter--plaza .chapter-eyebrow {
+    background: rgba(217, 119, 6, 0.12);
+    color: var(--plaza-accent);
+  }
+  .chapter--miho .chapter-eyebrow {
+    background: rgba(27, 77, 62, 0.12);
+    color: var(--miho-primary);
+  }
+  .chapter--kunozan .chapter-eyebrow {
+    background: rgba(155, 34, 38, 0.1);
+    color: var(--kunozan-primary);
+  }
+
+  .chapter-title .jp {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .chapter-title .en {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .chapter-hero, .chapter-close {
+    margin-bottom: 44px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+
+  .chapter-hero img, .chapter-close img {
+    width: 100%;
+    max-height: 540px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    background-color: #e2e8f0;
+  }
+
+  .chapter-hero:hover img, .chapter-close:hover img {
+    transform: scale(1.02);
+  }
+
+  figcaption {
+    padding: 16px 24px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: #fff;
+    border-top: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .prose {
+    max-width: 760px;
+    margin: 0 auto 56px;
+    font-size: 1.05rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .split-text h3 {
+    font-family: var(--font-serif);
+    font-size: 1.48rem;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .chapter--cruise .split-text h3 { color: var(--sea-primary); }
+  .chapter--plaza .split-text h3 { color: var(--plaza-accent); }
+  .chapter--miho .split-text h3 { color: var(--miho-primary); }
+  .chapter--kunozan .split-text h3 { color: var(--kunozan-primary); }
+
+  .split-img {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+  }
+
+  .split-img img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    background-color: #e2e8f0;
+  }
+
+  .split-img:hover img {
+    transform: scale(1.04);
+  }
+
+  .legend {
+    background: #fff;
+    padding: 44px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.05);
+    margin-bottom: 48px;
+    border-top: 4px solid var(--miho-primary);
+  }
+
+  .legend--cruise { border-top-color: var(--sea-primary); }
+  .legend--plaza { border-top-color: var(--plaza-accent); }
+  .legend--kunozan { border-top-color: var(--kunozan-gold); }
+
+  .legend h3 {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    margin-bottom: 16px;
+  }
+
+  .legend-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 28px 0;
+  }
+
+  .legend-gallery figure {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-main);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .legend-gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    background-color: #e2e8f0;
+  }
+
+  .legend-gallery figure:hover img {
+    transform: scale(1.04);
+  }
+
+  .pull-quote {
+    margin-top: 24px;
+    padding: 20px 28px;
+    border-left: 4px solid var(--miho-primary);
+    background: rgba(27, 77, 62, 0.06);
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--miho-primary);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .pull-quote--cruise {
+    border-left-color: var(--sea-primary);
+    background: rgba(3, 105, 161, 0.06);
+    color: var(--sea-primary);
+  }
+
+  .pull-quote--plaza {
+    border-left-color: var(--plaza-accent);
+    background: rgba(217, 119, 6, 0.07);
+    color: #b45309;
+  }
+
+  .pull-quote--kunozan {
+    border-left-color: var(--kunozan-primary);
+    background: rgba(155, 34, 38, 0.05);
+    color: var(--kunozan-primary);
+  }
+
+  .action-row {
+    text-align: center;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 30px;
+    border-radius: 50px;
+    background: var(--miho-primary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: var(--transition);
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+
+  .btn--cruise { background: var(--sea-primary); }
+  .btn--plaza { background: var(--plaza-accent); }
+  .btn--kunozan { background: var(--kunozan-primary); }
+
+  .divider {
+    max-width: 600px;
+    margin: 70px auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.2), transparent);
+  }
+
+  .divider-text {
+    display: inline-block;
+    background: var(--bg-main);
+    padding: 0 20px;
+    position: relative;
+    top: -14px;
+    font-family: var(--font-serif);
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    font-size: 0.88rem;
+  }
+
+  /* ============ 旅のまとめ ============ */
+  .practical {
+    max-width: 940px;
+    margin: 0 auto 80px;
+    padding: 48px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #f8fafc;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+  }
+
+  .practical h3 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #fbbf24;
+  }
+
+  .practical p {
+    color: #e2e8f0;
+    margin-bottom: 20px;
+    line-height: 2;
+  }
+
+  .enjoy-highlight {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-bottom: 32px;
+    color: #fef3c7;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+  }
+
+  .practical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .practical-grid > div {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .practical-label {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .practical-detail {
+    font-size: 0.9rem;
+    color: #94a3b8;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .zoomable {
+    cursor: zoom-in;
+  }
+
+  /* ============ ライトボックス ============ */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 18, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-frame {
+    position: relative;
+    z-index: 2;
+    max-width: 90vw;
+    max-height: 88vh;
+    text-align: center;
+  }
+
+  .lightbox-frame img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .lightbox-frame figcaption {
+    background: transparent;
+    color: #e2e8f0;
+    border: none;
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  .lightbox-close, .lightbox-nav {
+    position: absolute;
+    z-index: 3;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .lightbox-close:hover, .lightbox-nav:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  .lightbox-close { top: 24px; right: 24px; }
+  .lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+  .lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .rail { display: none; }
+    .split, .legend-gallery, .practical-grid {
+      grid-template-columns: 1fr;
+    }
+    .split--reverse .split-img {
+      order: -1;
+    }
+    .legend, .practical {
+      padding: 28px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-progress" id="topProgress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 右側のジャーニーレール（4スポット対応） -->
+<nav class="rail" aria-label="セクションの進行状況">
+  <a href="#hero" class="rail-dot active" data-rail="hero"><span>はじめに</span></a>
+  <a href="#cruise" class="rail-dot" data-rail="cruise"><span>駿河湾クルーズ</span></a>
+  <a href="#plaza" class="rail-dot" data-rail="plaza"><span>ドリームプラザ</span></a>
+  <a href="#miho" class="rail-dot" data-rail="miho"><span>三保の松原</span></a>
+  <a href="#kunozan" class="rail-dot" data-rail="kunozan"><span>久能山東照宮</span></a>
+  <a href="#practical" class="rail-dot" data-rail="practical"><span>旅のまとめ</span></a>
+</nav>
+
+<!-- ============ ヒーロー ============ -->
+<header id="hero" class="hero">
+  <img src="images/header cover.jpg"
+       onerror="this.onerror=null; this.src='https://t.pimg.jp/098/530/727/1/98530727.jpg';"
+       alt="駿河湾と富士山の絶景" class="hero-img">
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <p class="hero-kicker">静岡 &nbsp;・&nbsp; 4つの名所をめぐる最高の一日</p>
+    <h1 class="hero-title">駿河湾・静岡<br>満喫の旅</h1>
+    <p class="hero-sub">海風を感じるクルーズから、美味しいグルメ、絶景の松林、そして歴史ある山頂の社まで——最初から最後まで笑顔が止まらなかった最高の思い出紀行。</p>
+    <div class="hero-route">
+      <span>駿河湾クルーズ<br><small>清水港</small></span>
+      <span class="hero-arrow">→</span>
+      <span>エスパルスドリームプラザ<br><small>グルメ＆散策</small></span>
+      <span class="hero-arrow">→</span>
+      <span>三保の松原<br><small>世界文化遺産</small></span>
+      <span class="hero-arrow">→</span>
+      <span>久能山東照宮<br><small>1,159段の絶景</small></span>
+    </div>
+  </div>
+  <a href="#lede" class="scroll-cue" aria-label="スクロールして進む"><span></span></a>
+</header>
+
+<!-- ============ 導入文 ============ -->
+<section id="lede" class="lede reveal">
+  <span class="lede-badge">✨ 心からリフレッシュできた最高の一日！</span>
+  <p>普段の学校生活や忙しい毎日をすっかり忘れて、仲間と一緒に思いっきり笑い、食べて、歩いて、感動した静岡日帰り旅行！清水港のキラキラ輝く海から歴史ある久能山東照宮まで、どの瞬間を切り取っても「本当に来てよかった！」と思える幸せいっぱいの旅になった。</p>
+</section>
+
+<!-- ============ 第一章 — 清水港・駿河湾クルーズ ============ -->
+<section id="cruise" class="chapter chapter--cruise">
+
+  <div class="chapter-head reveal">
+    <p class="chapter-eyebrow">最初の楽しみ ・ 清水港</p>
+    <h2 class="chapter-title"><span class="jp">清水港・駿河湾クルーズ</span><span class="en">心地よい海風とカモメたちに囲まれた爽快な船旅</span></h2>
+  </div>
+
+  <figure class="chapter-hero reveal">
+    <img src="https://www.visit-shizuoka.com/lsc/upfile/spot/0000/0014/14_3_l.jpg"
+         alt="清水港・駿河湾クルーズの遊覧船と富士山の景色" loading="lazy" class="zoomable">
+    <figcaption>船が出発した瞬間、目の前に広がる青い海と爽やかな潮風にテンションが一気に最高潮に！</figcaption>
+  </figure>
+
+  <div class="prose reveal">
+    <p>旅のスタートは、日本三大美港のひとつ「清水港」からの駿河湾クルーズ！船のデッキに出た瞬間、顔に当たる海風が最高に気持ちよくて、一気に非日常の旅行気分にスイッチが入った。日常のストレスが青い波と一緒にどこかへ流れていくような開放感で、最初からワクワクが止まらなかった。</p>
+  </div>
+
+  <div class="split reveal">
+    <div class="split-text">
+      <h3>船を追いかけるカモメと大はしゃぎの時間</h3>
+      <p>クルーズ中、船のすぐそばまでたくさんのカモメが飛んできてくれて、仲間と一緒に大盛り上がり！青空の下で羽を広げるカモメを間近に見ながら、みんなで笑い合って写真を撮りまくる時間は本当に楽しくて、子どものように無邪気な気持ちになれた。</p>
+    </div>
+    <figure class="split-img">
+      <img src="https://t.pimg.jp/098/530/727/1/98530727.jpg"
+           alt="清水港から眺める駿河湾と富士山の風景" loading="lazy" class="zoomable">
+    </figure>
+  </div>
+
+  <div class="legend legend--cruise reveal">
+    <h3>360度パノラマの海と忘れられない笑顔</h3>
+    <p>船の上から眺める清水の街並みや広大な駿河湾の景色は、陸から見るのとはまったく違う迫力があった。心地よい揺れと波の音を楽しみながら仲間と語り合ったひとときは、旅の始まりを彩る最高のスタートになった。</p>
+    <p class="pull-quote pull-quote--cruise">「デッキで浴びた潮風と、みんなで大笑いしたクルーズの時間が最高に気持ちよかった！」</p>
+  </div>
+
+  <div class="action-row reveal">
+    <a href="https://maps.google.com/?q=清水港+水上バス・クルーズ" target="_blank" rel="noopener noreferrer" class="btn btn--cruise">📍 Googleマップで見る</a>
+  </div>
+</section>
+
+<!-- ============ 区切り ============ -->
+<div class="divider reveal" aria-hidden="true">
+  <div class="divider-line"></div>
+  <p class="divider-text">海の上から港の賑わいへ</p>
+</div>
+
+<!-- ============ 第二章 — エスパルスドリームプラザ ============ -->
+<section id="plaza" class="chapter chapter--plaza">
+
+  <div class="chapter-head reveal">
+    <p class="chapter-eyebrow">2つ目の楽しみ ・ ランチ＆散策</p>
+    <h2 class="chapter-title"><span class="jp">エスパルスドリームプラザ</span><span class="en">美味しいグルメと賑やかな雰囲気に心が弾むひととき</span></h2>
+  </div>
+
+  <figure class="chapter-hero reveal">
+    <img src="https://shizuoka-yakei.com/cms/wp-content/uploads/2021/11/01_dreamsky_img_03.jpg"
+         alt="エスパルスドリームプラザと観覧車ドリームスカイの景色" loading="lazy" class="zoomable">
+    <figcaption>海辺の開放的なモールに到着！観覧車や美味しそうなお店がいっぱいで目移りしてしまった。</figcaption>
+  </figure>
+
+  <div class="prose reveal">
+    <p>クルーズでお腹が空いたあとは、すぐ近くの「エスパルスドリームプラザ」へ！海を眺めながら楽しめるショッピングモールは、歩いているだけでも楽しくて気分が上がる場所だった。仲間と「どれを食べようか？」「お土産は何にしよう？」と話しながら歩く時間が本当に幸せだった。</p>
+  </div>
+
+  <div class="split split--reverse reveal">
+    <figure class="split-img">
+      <img src="images/mage/mage8.jpg"
+           alt="エスパルスドリームプラザでの美味しい静岡グルメ・海鮮ランチ" loading="lazy" class="zoomable">
+    </figure>
+    <div class="split-text">
+      <h3>静岡ならではのグルメと楽しいお買い物</h3>
+      <p>新鮮な海の幸や静岡らしい美味しいグルメを味わって、お腹も心も大満足！食後は館内をぶらぶら散策したり、海辺のテラスで写真を撮ったりして、笑いの絶えないリラックスタイムを満喫できた。仲間と一緒だからこそ、何気ない会話さえも特別な思い出になった。</p>
+    </div>
+  </div>
+
+  <div class="legend legend--plaza reveal">
+    <h3>海辺の開放感と笑顔いっぱいのランチタイム</h3>
+    <p>美味しいご飯を食べてエネルギーをフルチャージ！外のデッキから見える観覧車や港の景色もすごくきれいで、旅の楽しさをさらに盛り上げてくれた。</p>
+    <p class="pull-quote pull-quote--plaza">「美味しいランチと楽しいおしゃべりで、お腹も心も幸せいっぱいになった！」</p>
+  </div>
+
+  <div class="action-row reveal">
+    <a href="https://maps.google.com/?q=エスパルスドリームプラザ" target="_blank" rel="noopener noreferrer" class="btn btn--plaza">📍 Googleマップで見る</a>
+  </div>
+</section>
+
+<!-- ============ 区切り ============ -->
+<div class="divider reveal" aria-hidden="true">
+  <div class="divider-line"></div>
+  <p class="divider-text">港から緑の松林へ</p>
+</div>
+
+<!-- ============ 第三章 — 三保の松原 ============ -->
+<section id="miho" class="chapter chapter--miho">
+
+  <div class="chapter-head reveal">
+    <p class="chapter-eyebrow">3つ目の訪問地 ・ 14:10 – 14:45</p>
+    <h2 class="chapter-title"><span class="jp">三保の松原</span><span class="en">潮風と松林に癒やされた最高のリフレッシュ時間</span></h2>
+  </div>
+
+  <figure class="chapter-hero reveal">
+    <img src="images/mage/miho-1.jpg"
+         onerror="this.onerror=null; this.src='https://shizuoka.fujisora-travel.com/wp-content/uploads/2021/03/mihomatsu01.jpg.webp';"
+         alt="三保の松原と駿河湾の絶景" loading="lazy" class="zoomable">
+    <figcaption>目の前に広がる青い駿河湾と、どこまでも続く黒松の林。着いた瞬間からテンションが一気に上がった。</figcaption>
+  </figure>
+
+  <div class="prose reveal">
+    <p>バスに揺られて向かった3つ目のスポットは、世界文化遺産にも登録されている「三保の松原」。写真で見るよりもずっと開放的で、穏やかな海風の中で深呼吸をするだけで日頃の疲れがすっと消えていくようだった。</p>
+  </div>
+
+  <div class="split reveal">
+    <div class="split-text">
+      <h3>木漏れ日の松林を笑いながら歩いた道</h3>
+      <p>海岸へと続く木道と砂の小道を、仲間とワイワイ話しながら歩く時間は本当に楽しかった。松の葉の間から差し込む優しい光がとてもきれいで、思わず何度も立ち止まって写真を撮ったり、景色を眺めたりしながら贅沢なひとときを満喫した。</p>
+    </div>
+    <figure class="split-img">
+      <img src="images/mage/miho-2.jpg"
+           onerror="this.onerror=null; this.src='https://miho-ichimaru.jp/images/home/images20150408160113.jpg';"
+           alt="三保の松原の松林を歩く様子" loading="lazy" class="zoomable">
+    </figure>
+  </div>
+
+  <div class="split split--reverse reveal">
+    <figure class="split-img">
+      <img src="images/mage/miho-3.jpg"
+           onerror="this.onerror=null; this.src='https://shizuoka.fujisora-travel.com/wp-content/uploads/2021/03/mihomatsu01.jpg.webp';"
+           alt="三保の松原の浜辺から見た海と景色" loading="lazy" class="zoomable">
+    </figure>
+    <div class="split-text">
+      <h3>青い海と心地よい波の音に大感動</h3>
+      <p>松林を抜けて視界いっぱいに駿河湾が広がったときは、思わず「わあ、きれい！」と声が出てしまった。丸い小石が敷き詰められた浜辺で波の音を聞きながら過ごした時間は、ただそこにいるだけで幸せを感じられる最高の思い出になった。</p>
+    </div>
+  </div>
+
+  <div class="legend reveal">
+    <h3>伝説の「羽衣の松」とカメラロールの宝物</h3>
+    <p>有名な「羽衣の松」の前では、天女と漁師の伝説を思い浮かべながら、力強く枝を広げるその姿にじっくり見入ってしまった。どこを切り取っても絵になる景色ばかりで、仲間と写真を撮り合いながら笑顔が絶えない楽しい時間になった。</p>
+    <div class="legend-gallery">
+      <figure>
+        <img src="images/mage/miho-4.jpg"
+             onerror="this.onerror=null; this.src='https://miho-ichimaru.jp/images/home/images20150408160113.jpg';"
+             alt="羽衣の松と周辺の風景" loading="lazy" class="zoomable">
+        <figcaption>堂々と枝を伸ばす羽衣の松。物語の世界に入り込んだような気分になった。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/mage/miho-5.jpg"
+             onerror="this.onerror=null; this.src='https://shizuoka.fujisora-travel.com/wp-content/uploads/2021/03/mihomatsu01.jpg.webp';"
+             alt="三保の松原での記念写真" loading="lazy" class="zoomable">
+        <figcaption>旅の楽しさがそのまま残った、お気に入りの一枚。</figcaption>
+      </figure>
+    </div>
+    <p class="pull-quote">「潮風を感じながら仲間と笑い合ったこの時間が、一番のリフレッシュになった！」</p>
+  </div>
+
+  <figure class="chapter-close reveal">
+    <img src="images/mage/mage5.jpg"
+         onerror="this.onerror=null; this.src='https://shizuoka.fujisora-travel.com/wp-content/uploads/2021/03/mihomatsu01.jpg.webp';"
+         alt="三保の松原から見た美しい駿河湾" loading="lazy" class="zoomable">
+    <figcaption>いつまでも眺めていたくなるほど美しかった海。名残惜しさを感じながら次の目的地へ向かった。</figcaption>
+  </figure>
+
+  <div class="action-row reveal">
+    <a href="https://maps.google.com/?q=三保の松原" target="_blank" rel="noopener noreferrer" class="btn">📍 Googleマップで見る</a>
+  </div>
+</section>
+
+<!-- ============ 区切り ============ -->
+<div class="divider reveal" aria-hidden="true">
+  <div class="divider-line"></div>
+  <p class="divider-text">渚から山頂の社へ</p>
+</div>
+
+<!-- ============ 第四章 — 久能山東照宮 ============ -->
+<section id="kunozan" class="chapter chapter--kunozan">
+
+  <div class="chapter-head reveal">
+    <p class="chapter-eyebrow">最後の訪問地 ・ 15:00 – 16:20</p>
+    <h2 class="chapter-title"><span class="jp">久能山東照宮</span><span class="en">1,159段を登り切った達成感と豪華な絶景</span></h2>
+  </div>
+
+  <figure class="chapter-hero reveal">
+    <img src="images/mage/kunozan-1.jpg"
+         onerror="this.onerror=null; this.src='https://www.toshogu.or.jp/about/img/shinto_shrine/pho_05.jpg';"
+         alt="久能山東照宮の豪華な社殿" loading="lazy" class="zoomable">
+    <figcaption>石段を登り切った先に待っていた豪華絢爛な社殿！思わず息をのむ美しさだった。</figcaption>
+  </figure>
+
+  <div class="prose reveal">
+    <p>旅のクライマックスに訪れたのは、徳川家康公ゆかりの「久能山東照宮」。海辺の開放的な雰囲気とは一変し、山の深い緑に包まれた神聖な空気にワクワクしながら、名物の「1,159段の石段」への挑戦がスタートした。</p>
+  </div>
+
+  <div class="split reveal">
+    <div class="split-text">
+      <h3>励まし合いながら登った1,159段！</h3>
+      <p>一段ずつ登るごとに少しずつ息が弾んだけれど、振り返るたびに駿河湾の青い海が広がっていくのが嬉しくて、疲れよりも楽しさが勝っていた。仲間と「あと少し！頑張ろう！」と声を掛け合いながら頂上の鳥居をくぐった瞬間の爽快感は言葉にできないほど最高だった。</p>
+    </div>
+    <figure class="split-img">
+      <img src="images/mage/kunozan-2.jpg"
+           onerror="this.onerror=null; this.src='https://www.visit-shizuoka.com/lsc/upfile/spot/0000/0416/416_6_l.jpg';"
+           alt="久能山東照宮の鳥居と参道の風景" loading="lazy" class="zoomable">
+    </figure>
+  </div>
+
+  <div class="split split--reverse reveal">
+    <figure class="split-img">
+      <img src="images/mage/kunozan-3.jpg"
+           onerror="this.onerror=null; this.src='https://www.toshogu.or.jp/about/img/shinto_shrine/pho_05.jpg';"
+           alt="色鮮やかな社殿と石段の景色" loading="lazy" class="zoomable">
+    </figure>
+    <div class="split-text">
+      <h3>キラキラ輝く朱と金の彫刻に夢中</h3>
+      <p>国宝の社殿は、鮮やかな朱色と金色の装飾が本当に美しくて、柱や梁に施された細かな彫刻を一つひとつ見ているだけで時間を忘れてしまった。日本の伝統建築の凄さを間近で体感できて、感動の連続だった。</p>
+    </div>
+  </div>
+
+  <div class="legend legend--kunozan reveal">
+    <h3>歴史の迫力と最高の思い出ショット</h3>
+    <p>楼門の両脇で弓を構える随身像や、宝物館に展示されていた本物の甲冑など、普段の学校生活ではなかなか見られない貴重なものばかりで好奇心が刺激されっぱなしだった。たくさん歩いて、たくさん見て、心から満足できる時間になった。</p>
+    <div class="legend-gallery">
+      <figure>
+        <img src="images/mage/mage1.jpg"
+             onerror="this.onerror=null; this.src='https://www.toshogu.or.jp/about/img/shinto_shrine/pho_05.jpg';"
+             alt="久能山東照宮の装飾や随身像の写真" loading="lazy" class="zoomable">
+        <figcaption>細部まで美しく彩られた建築に思わずカメラを向けた一枚。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/mage/mage2.jpg"
+             onerror="this.onerror=null; this.src='https://www.visit-shizuoka.com/lsc/upfile/spot/0000/0416/416_6_l.jpg';"
+             alt="久能山東照宮での思い出の写真" loading="lazy" class="zoomable">
+        <figcaption>登り切った達成感と笑顔が詰まった大切な思い出。</figcaption>
+      </figure>
+    </div>
+    <p class="pull-quote pull-quote--kunozan">「自分の足で登り切ったからこそ味わえた、最高の達成感と忘れられない絶景！」</p>
+  </div>
+
+  <div class="action-row reveal">
+    <a href="https://maps.google.com/?q=久能山東照宮" target="_blank" rel="noopener noreferrer" class="btn btn--kunozan">📍 Googleマップで見る</a>
+  </div>
+</section>
+
+<!-- ============ 旅のまとめ・感想 ============ -->
+<section id="practical" class="practical reveal">
+  <h3>本当に楽しすぎた！最高の静岡旅行を振り返って</h3>
+  <p>帰りのバスでスマホのカメラロールを見返しながら、「今日一日、本当に楽しすぎたな！」と何度も余韻に浸っていた。清水港・駿河湾クルーズの爽快な海風、エスパルスドリームプラザでの美味しいランチと賑やかな時間、三保の松原での癒やしの散歩、そして久能山東照宮で1,159段を登り切った達成感——そのすべてが完璧な組み合わせで、一瞬たりとも退屈する時間がなかった。</p>
+  <div class="enjoy-highlight">
+    💖 「こんなに笑って、こんなに心を動かされた日は久しぶり！仲間と一緒に最高の思い出を分かち合えたこの静岡の旅は、私にとって一生忘れられない大切な宝物になった！」
+  </div>
+  <div class="practical-grid">
+    <div>
+      <span class="practical-label">⛵ 清水港・駿河湾クルーズ</span>
+      <span class="practical-detail">爽やかな海風とカモメたちとの触れ合いに大興奮の船旅</span>
+    </div>
+    <div>
+      <span class="practical-label">🎡 エスパルスドリームプラザ</span>
+      <span class="practical-detail">海辺の開放的なモールで絶品グルメ＆楽しい散策タイム</span>
+    </div>
+    <div>
+      <span class="practical-label">🌲 三保の松原</span>
+      <span class="practical-detail">14:10 – 14:45 ・ 潮風と松林の散歩、海辺でのリラックス</span>
+    </div>
+    <div>
+      <span class="practical-label">⛩️ 久能山東照宮</span>
+      <span class="practical-detail">15:00 – 16:20 ・ 1,159段の石段チャレンジと国宝の絶景</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>2026年9月、静岡日帰りツアーの感想文 ・ 駿河湾、日本 ⛩️</p>
+</footer>
+
+<!-- ============ ライトボックス ============ -->
+<div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+  <div class="lightbox-backdrop"></div>
+  <button class="lightbox-close" aria-label="画像を閉じる">&times;</button>
+  <button class="lightbox-nav lightbox-prev" aria-label="前の画像">&#10094;</button>
+  <button class="lightbox-nav lightbox-next" aria-label="次の画像">&#10095;</button>
+  <figure class="lightbox-frame">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const progressBar = document.getElementById('topProgress');
+    const sections = document.querySelectorAll('header[id], section[id]');
+    const railDots = document.querySelectorAll('.rail-dot');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      progressBar.style.width = scrollPercent + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 250;
+        if (scrollTop >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      railDots.forEach(dot => {
+        dot.classList.remove('active');
+        if (dot.dataset.rail === current) {
+          dot.classList.add('active');
+        }
+      });
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    const zoomables = Array.from(document.querySelectorAll('.zoomable'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const img = zoomables[currentIndex];
+      const figure = img.closest('figure');
+      const caption = figure ? figure.querySelector('figcaption')?.textContent : img.alt;
+      
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = caption || img.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    zoomables.forEach((img, idx) => {
+      img.addEventListener('click', () => openLightbox(idx));
+    });
+
+    document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    document.querySelector('.lightbox-backdrop').addEventListener('click', closeLightbox);
+
+    document.querySelector('.lightbox-prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + zoomables.length) % zoomables.length;
+      openLightbox(currentIndex);
+    });
+
+    document.querySelector('.lightbox-next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % zoomables.length;
+      openLightbox(currentIndex);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.querySelector('.lightbox-prev').click();
+      if (e.key === 'ArrowRight') document.querySelector('.lightbox-next').click();
+    });
+  });
+</script>
+</body>
+</html>
